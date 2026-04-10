@@ -1,0 +1,34 @@
+managed implementation in class zbp_i_fueltracker_m unique;
+strict ( 2 );
+
+define behavior for ZI_FuelTracker_M alias FuelTracker
+persistent table zfuel_track_d
+lock master
+authorization master ( instance )
+// ETag field for optimistic concurrency control
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) FuelRecordUuid;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy, LocalLastChangedAt;
+
+  // Mapping CDS view fields back to the DB table
+  mapping for zfuel_track_d
+  {
+    FuelRecordUuid = fuel_record_uuid;
+    VehicleId = vehicle_id;
+    FuelDate = fuel_date;
+    LitersConsumed = liters_consumed;
+    UomLiters = uom_liters;
+    TotalCost = total_cost;
+    CurrencyCode = currency_code;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

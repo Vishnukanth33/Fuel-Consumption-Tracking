@@ -1,0 +1,5 @@
+CLASS zbp_i_fueltracker_m DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_fueltracker_m.
+ENDCLASS.
+
+CLASS zbp_i_fueltracker_m IMPLEMENTATION.
+ENDCLASS.

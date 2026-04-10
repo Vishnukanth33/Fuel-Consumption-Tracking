@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Fuel Tracker'
+define service ZUI_FUELTRACKER_M_O2 {
+  expose ZCIT_PROJECTION_60 as FuelTracker;
+}

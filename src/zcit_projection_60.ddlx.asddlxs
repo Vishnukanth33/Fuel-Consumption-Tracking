@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Fuel Record',
+                typeNamePlural: 'Fuel Records',
+                title: { type: #STANDARD, value: 'VehicleId' } } }
+annotate entity ZCIT_PROJECTION_60 with
+{
+  @UI.facet: [ { id:            'FuelData',
+                 purpose:       #STANDARD,
+                 type:          #IDENTIFICATION_REFERENCE,
+                 label:         'Fuel Details',
+                 position:      10 } ]
+
+  @UI.hidden: true
+  FuelRecordUuid;
+
+  @EndUserText.label: 'Vehicle ID'
+  @UI: { lineItem:       [ { position: 10 } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  VehicleId;
+
+  @EndUserText.label: 'Fueling Date'
+  @UI: { lineItem:       [ { position: 20 } ],
+         identification: [ { position: 20 } ] }
+  FuelDate;
+
+  @EndUserText.label: 'Liters Consumed'
+  @UI: { lineItem:       [ { position: 30 } ],
+         identification: [ { position: 30 } ] }
+  LitersConsumed;
+
+  @UI.hidden: true
+  UomLiters;
+
+  @EndUserText.label: 'Total Cost'
+  @UI: { lineItem:       [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  TotalCost;
+
+  @UI.hidden: true
+  CurrencyCode;
+}
